@@ -1,14 +1,14 @@
-SPDX-FileCopyrightText: © 2024 Tiny Tapeout
-SPDX-License-Identifier: Apache-2.0
+#SPDX-FileCopyrightText: © 2024 Tiny Tapeout
+#SPDX-License-Identifier: Apache-2.0
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge
 
-Mensaje "ITA UPA" en Morse, 1 bit por unidad (igual que en el Verilog)
+#Mensaje "ITA UPA" en Morse, 1 bit por unidad (igual que en el Verilog)
 MORSE = ("101000" "111000" "101110000000"
          "1010111000" "10111011101000" "101110000000")
 
-Patrones de 7 segmentos (bit0 = a ... bit6 = g)
+#Patrones de 7 segmentos (bit0 = a ... bit6 = g)
 SEG = {"I": 0b0110000, "t": 0b1111000, "A": 0b1110111,
        "U": 0b0111110, "P": 0b1110011}
 
@@ -47,8 +47,7 @@ async def test_morse_y_display(dut):
     # Entramos a la mitad de la unidad 0
     await FallingEdge(dut.clk)
     await FallingEdge(dut.clk)
-
-    dut._log.info("Revisando el mensaje completo, dos vueltas")
+dut._log.info("Revisando el mensaje completo, dos vueltas")
     for vuelta in range(2):
         for idx in range(60):
             valor = int(dut.uo_out.value)
